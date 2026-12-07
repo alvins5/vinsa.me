@@ -53,9 +53,5 @@ const navItems = [
 		title: "Contact",
 		href: "/contact",
 	},
-	{
-		title: "Guestbook",
-		href: "/guestbook",
-	},
 ]
 </script>

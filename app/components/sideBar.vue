@@ -89,7 +89,6 @@ const menuList: MenuItem[] = [
     { menu: "Achievements", href: "/achievements", pageInfo: "\\o/" },
     { menu: "Certificates", href: "/certificates", pageInfo: "📜" },
     { menu: "Contact", href: "/contact", pageInfo: "@_@" },
-    { menu: "Guestbook", href: "/guestbook", pageInfo: "✍️" },
 ]
 
 const { sidebarOpen } = useSidebarState()

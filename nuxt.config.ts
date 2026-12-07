@@ -47,10 +47,6 @@ export default defineNuxtConfig({
       processCSSVariables: true,
     },
   },
-  runtimeConfig: {
-    supabaseUrl: '',
-    supabaseKey: '',
-  },
   nitro: {
     preset: "cloudflare_pages",
     prerender: {

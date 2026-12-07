@@ -26,9 +26,9 @@
             <div class="space-y-8">
                 <!-- About Me -->
                 <section>
-                    <div class="flex items-center justify-between pb-2.5 border-b-2 border-black">
+                    <div class="section-header flex items-center justify-between mb-4 pb-2.5 border-b-2 border-black">
                         <h3 class="text-xl font-bold text-black">{{ t.sections.aboutMe }}</h3>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 print:hidden">
                             <button
                                 class="inline-flex items-center justify-center cursor-pointer print:hidden px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-200 transition-colors"
                                 @click="toggleLanguage">
@@ -42,7 +42,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="mt-4">
+                    <div>
                         <p v-for="(paragraph, idx) in t.aboutMe" :key="idx" class="text-gray-800 mb-2">{{
                             paragraph }}</p>
                     </div>
@@ -50,7 +50,7 @@
 
                 <!-- Soft Skills -->
                 <section>
-                    <h3 class="mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.softSkills }}
                     </h3>
                     <ul class="list-disc list-inside [&>li]:my-1">
@@ -62,7 +62,7 @@
 
                 <!-- Technical Skills -->
                 <section>
-                    <h3 class="mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.technicalSkills }}
                     </h3>
                     <ul class="list-disc list-inside [&>li]:my-1">
@@ -74,13 +74,13 @@
 
                 <!-- Education -->
                 <section>
-                    <h3 class="pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.education }}
                     </h3>
-                    <div v-for="edu in t.education" :key="edu.institution" class="mt-4">
+                    <div v-for="edu in t.education" :key="edu.institution" class="mb-4">
                         <div class="flex items-start justify-between mb-2.5">
                             <h4 class="max-w-md font-semibold text-black">{{ edu.institution }}</h4>
-                            <p class="text-sm font-semibold text-gray-700">{{ edu.period }}</p>
+                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ edu.period }}</p>
                         </div>
                         <p v-if="edu.degree" class="text-gray-800 mb-1">{{ edu.degree }}</p>
                         <p v-if="edu.gpa" class="text-gray-700 text-sm mb-1">{{ edu.gpa }}</p>
@@ -99,16 +99,16 @@
 
                 <!-- Experience -->
                 <section>
-                    <div class="flex items-center justify-between pb-2.5 border-b-2 border-black">
-                        <h3 class="text-xl font-bold text-black">{{ t.sections.experience }}</h3>
-                    </div>
-                    <div v-for="exp in t.experience" :key="exp.company" class="mt-4">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                        {{ t.sections.experience }}
+                    </h3>
+                    <div v-for="exp in t.experience" :key="exp.company" class="mb-4">
                         <div class="flex items-start justify-between mb-2.5">
                             <div>
                                 <h4 class="font-semibold text-black">{{ exp.company }}</h4>
                                 <h6 class="text-gray-700">{{ exp.position }}</h6>
                             </div>
-                            <p class="text-sm font-semibold text-gray-700">{{ exp.period }}</p>
+                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ exp.period }}</p>
                         </div>
                         <ul class="list-disc list-inside [&>li]:my-1">
                             <li v-for="responsibility in exp.responsibilities" :key="responsibility"
@@ -121,7 +121,7 @@
 
                 <!-- Projects -->
                 <section>
-                    <h3 class="mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.projects }}
                     </h3>
                     <div v-for="project in t.projects" :key="project.name" class="mb-6">
@@ -137,7 +137,7 @@
                                 </h4>
                                 <p class="text-sm text-gray-600">{{ project.technology }}</p>
                             </div>
-                            <p class="text-sm font-semibold text-gray-700">{{ project.period }}</p>
+                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ project.period }}</p>
                         </div>
                         <p class="text-gray-800">{{ project.description }}</p>
                     </div>
@@ -145,7 +145,7 @@
 
                 <!-- Licenses & certifications -->
                 <section>
-                    <h3 class="mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.certifications }}
                     </h3>
                     <div v-for="cert in t.certifications" :key="cert.name" class="mb-4">
@@ -155,7 +155,7 @@
                                     {{ cert.name }}
                                 </a>
                             </h4>
-                            <p class="text-sm text-gray-600">{{ cert.date }}</p>
+                            <p class="text-sm text-gray-600 shrink-0 whitespace-nowrap ml-4">{{ cert.date }}</p>
                         </div>
                         <p class="text-gray-700 text-sm">{{ cert.issuer }}</p>
                         <p v-if="cert.credentialId" class="text-gray-600 text-xs">Credential ID: {{ cert.credentialId }}
@@ -165,7 +165,7 @@
 
                 <!-- Contact -->
                 <section>
-                    <h3 class="mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.contact }}
                     </h3>
                     <ul>
@@ -226,7 +226,8 @@
     h1,
     h2,
     h3,
-    h4 {
+    h4,
+    .section-header {
         break-after: avoid;
         page-break-after: avoid;
     }
@@ -249,8 +250,16 @@
 
     h3 {
         font-size: 13pt !important;
+    }
+
+    .section-header {
         margin-bottom: 0.5rem !important;
         padding-bottom: 0.25rem !important;
+    }
+
+    .section-header h3 {
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     h4 {
@@ -530,6 +539,19 @@ const translations: Translations = {
         ],
         experience: [
             {
+                company: 'PT Gamatechno Indonesia',
+                position: 'DevSecOps Intern',
+                period: 'July 2026 - Present',
+                responsibilities: [
+                    'Built CI/CD pipelines for cross-server Git repository synchronization, automated deployments to dev environments (web applications and ERP systems), failure alert integration to the team notification platform, and initiated security scanning (SAST/DAST) integration.',
+                    'Provisioned, configured, and maintained dev and production servers for web applications and enterprise services (web server, PHP runtime, and database), including server migrations across cloud environments and data centers.',
+                    'Handled repository synchronization and Transfer of Knowledge (ToK) for ERP systems and enterprise applications, including fixing file upload bugs in the leave module.',
+                    'Conducted reconnaissance and vulnerability assessments using web application and network vulnerability scanning tools, and prepared OWASP Top 10 (Vulnerable and Outdated Components) mitigation recommendations and web component hardening.',
+                    'Performed web infrastructure hardening and patching, including tuning the web server during security scans, investigating malware entry points on web applications, and mitigating critical vulnerabilities through web server upgrades and request-handling analysis.',
+                    'Managed and troubleshot the mail server (company branding customization, centralized LDAP authentication testing to virtualization servers, and firewall access restrictions for internal IPs), fixed log visualizations in the monitoring system, and researched UI-based open-source WAFs and notification integrations.'
+                ]
+            },
+            {
                 company: 'SMK Negeri 2 Depok Sleman',
                 position: 'Network Operations Center (Volunteer)',
                 period: 'April 2025 - Present',
@@ -624,6 +646,19 @@ const translations: Translations = {
             },
         ],
         experience: [
+            {
+                company: 'PT Gamatechno Indonesia',
+                position: 'DevSecOps Intern',
+                period: 'Juli 2026 - Sekarang',
+                responsibilities: [
+                    'Membangun pipeline CI/CD untuk sinkronisasi repository Git antar-server, deployment otomatis ke environment dev (aplikasi web dan sistem ERP), integrasi notifikasi kegagalan ke platform notifikasi tim, serta menginisiasi integrasi pemindaian keamanan (SAST/DAST) pada pipeline.',
+                    'Menyiapkan, mengonfigurasi, dan memelihara server dev maupun production untuk aplikasi web dan layanan perusahaan (web server, runtime PHP, dan database), termasuk migrasi server antar-lingkungan cloud dan pusat data.',
+                    'Melakukan sinkronisasi repository dan Transfer of Knowledge (ToK) pada proyek sistem ERP dan aplikasi perusahaan, termasuk perbaikan bug unggah berkas pada fitur cuti.',
+                    'Melaksanakan reconnaissance dan vulnerability assessment menggunakan tools pemindaian kerentanan aplikasi web dan jaringan, serta menyusun rekomendasi mitigasi berbasis OWASP Top 10 (Vulnerable and Outdated Components) dan pengamanan komponen aplikasi web.',
+                    'Melakukan hardening dan patching infrastruktur web, meliputi tuning web server saat pemindaian keamanan, investigasi celah masuk malware pada aplikasi web, serta mitigasi kerentanan kritis melalui pembaruan web server dan analisis penanganan request.',
+                    'Mengelola dan melakukan troubleshooting mail server (penyesuaian branding perusahaan, pengujian autentikasi terpusat (LDAP) ke server virtualisasi, serta pembatasan akses LDAP melalui firewall untuk IP internal), memperbaiki visualisasi log pada sistem monitoring, serta meriset WAF open-source ber-UI dan integrasi notifikasi.'
+                ]
+            },
             {
                 company: 'SMK Negeri 2 Depok Sleman',
                 position: 'Network Operations Center (Sukarelawan)',
